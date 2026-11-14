@@ -1,0 +1,11 @@
+ACTIVIDAD PRACTICA III
+
+Archivos incluidos:
+- index.html: estructura de la página y horario semanal.
+- styles.css: estilos visuales.
+- script.js: cinco eventos de JavaScript y controles de la galería.
+
+Para usar:
+1. Extrae todos los archivos en una misma carpeta.
+2. Abre index.html con un navegador.
+3. Para probar la galería, necesitas conexión a Internet.
