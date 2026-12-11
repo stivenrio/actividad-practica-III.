@@ -1,42 +1,83 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi horario semanal</title>
-  <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de sesión</title>
 </head>
 <body>
-  <main class="contenedor">
-    <h1 id="titulo">Mi horario semanal</h1>
-    <p id="mensaje">Haz clic en una clase para ver un mensaje.</p>
 
-    <button id="saludo" type="button">Mostrar saludo</button>
+    <h1>Iniciar sesión</h1>
 
-    <table>
-      <thead>
-        <tr><th>Hora</th><th>Lunes</th><th>Martes</th><th>Miércoles</th><th>Jueves</th><th>Viernes</th></tr>
-      </thead>
-      <tbody>
-        <tr><th>7:00 - 8:00</th><td>Matemáticas</td><td>Español</td><td>Inglés</td><td>Sistemas</td><td>Ética</td></tr>
-        <tr><th>8:00 - 9:00</th><td>Inglés</td><td>Matemáticas</td><td>Español</td><td>Ética</td><td>Sistemas</td></tr>
-        <tr><th>9:00 - 10:00</th><td>Sistemas</td><td>Ética</td><td>Matemáticas</td><td>Inglés</td><td>Español</td></tr>
-        <tr><th>10:00 - 11:00</th><td>Descanso</td><td>Descanso</td><td>Descanso</td><td>Descanso</td><td>Descanso</td></tr>
-        <tr><th>11:00 - 12:00</th><td>Ética</td><td>Sistemas</td><td>Español</td><td>Matemáticas</td><td>Inglés</td></tr>
-      </tbody>
-    </table>
+    <form id="loginForm">
 
-    <section class="imagenes">
-      <h2>Galería de imágenes</h2>
-      <p>Selecciona una imagen para verla abajo.</p>
-      <button class="imagen-btn" data-imagen="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800">Imagen 1</button>
-      <button class="imagen-btn" data-imagen="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=800">Imagen 2</button>
-      <button class="imagen-btn" data-imagen="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800">Imagen 3</button>
-      <button class="imagen-btn" data-imagen="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=800">Imagen 4</button>
-      <button class="imagen-btn" data-imagen="https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=800">Imagen 5</button>
-      <iframe id="visor" title="Visor de imágenes" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800"></iframe>
-    </section>
-  </main>
-  <script src="script.js"></script>
+        <label>Correo electrónico:</label>
+        <br>
+        <input type="email" id="usuario" required>
+        <br><br>
+
+        <label>Contraseña:</label>
+        <br>
+        <input type="password" id="password" required>
+        <br><br>
+
+        <button type="submit">Iniciar sesión</button>
+
+    </form>
+
+    <p id="mensaje"></p>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        const SUPABASE_URL = "https://hypxybgvxvpwfqflijty.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_x6A2XiGzM9F2Qlk9xwBUvA_UK3HoJJz";
+
+        const clienteSupabase = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY
+        );
+
+        const formulario = document.getElementById("loginForm");
+        const mensaje = document.getElementById("mensaje");
+
+        formulario.addEventListener("submit", async function(e) {
+
+            e.preventDefault();
+
+            mensaje.textContent = "Verificando usuario...";
+
+            const usuario = document.getElementById("usuario").value.trim();
+            const password = document.getElementById("password").value;
+
+            try {
+
+                const { data, error } =
+                    await clienteSupabase.auth.signInWithPassword({
+                        email: usuario,
+                        password: password
+                    });
+
+                if (error) {
+                    mensaje.textContent = "Error: " + error.message;
+                    return;
+                }
+
+                mensaje.textContent = "¡Bienvenido! Inicio de sesión exitoso.";
+
+                setTimeout(function() {
+                    window.location.href = "bienvenida.html";
+                }, 1500);
+
+            } catch (error) {
+
+                mensaje.textContent =
+                    "Error de conexión: " + error.message;
+
+            }
+
+        });
+    </script>
+
 </body>
 </html>

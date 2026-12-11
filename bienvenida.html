@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zona Gamer</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #10152f, #25205c, #471b65);
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 30px 15px;
+    background: #11152b;
+}
+
+header h1 {
+    color: #65e8ff;
+    font-size: 32px;
+}
+
+.contenedor {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.tarjeta {
+    background: #20264a;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px #0005;
+}
+
+.tarjeta h2 {
+    color: #65e8ff;
+}
+
+button {
+    background: #00c8e8;
+    color: #10152f;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 8px;
+}
+
+button:hover {
+    background: #65e8ff;
+}
+
+input {
+    padding: 12px;
+    width: 100px;
+    border-radius: 8px;
+    border: none;
+    text-align: center;
+}
+
+#resultado {
+    color: #65e8ff;
+    font-weight: bold;
+}
+
+footer {
+    padding: 25px;
+    color: #bbb;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🎮 ZONA GAMER 🎮</h1>
+    <p>¡Tu espacio de diversión comienza aquí!</p>
+</header>
+
+<div class="contenedor">
+
+    <h1>¡Bienvenido a tu cuenta!</h1>
+    <p>Has iniciado sesión correctamente.</p>
+    <p>Prepárate para jugar, aprender y divertirte.</p>
+
+    <div class="tarjetas">
+
+        <div class="tarjeta">
+            <h2>🎯 Juego de adivinar</h2>
+            <p>Adivina un número del 1 al 10.</p>
+
+            <input type="number" id="numero"
+            min="1" max="10" placeholder="Número">
+
+            <br>
+
+            <button onclick="adivinar()">Jugar</button>
+
+            <p id="resultado"></p>
+        </div>
+
+        <div class="tarjeta">
+            <h2>🧠 Reto mental</h2>
+            <p>¿Cuánto es 8 × 7?</p>
+
+            <button onclick="respuesta(56)">56</button>
+            <button onclick="respuesta(54)">54</button>
+            <button onclick="respuesta(64)">64</button>
+
+            <p id="reto"></p>
+        </div>
+
+        <div class="tarjeta">
+            <h2>⭐ Frase del día</h2>
+            <p id="frase">Nunca dejes de aprender y soñar.</p>
+
+            <button onclick="cambiarFrase()">
+                Nueva frase
+            </button>
+        </div>
+
+        <div class="tarjeta">
+            <h2>🎨 Cambiar colores</h2>
+            <p>Cambia el color de tu página.</p>
+
+            <button onclick="cambiarColor()">
+                Cambiar fondo
+            </button>
+        </div>
+
+    </div>
+
+    <br>
+    <button onclick="cerrarSesion()">
+        Cerrar sesión
+    </button>
+
+</div>
+
+<footer>
+    <p>© 2026 Zona Gamer | Proyecto de programación</p>
+    <p>Creado para aprender y divertirse.</p>
+</footer>
+
+<script>
+
+let secreto = Math.floor(Math.random() * 10) + 1;
+
+function adivinar() {
+    let numero = Number(document.getElementById("numero").value);
+    let resultado = document.getElementById("resultado");
+
+    if (numero < 1 || numero > 10 || !Number.isInteger(numero)) {
+        resultado.textContent = "Escribe un número del 1 al 10.";
+    } else if (numero === secreto) {
+        resultado.textContent = "¡Ganaste! 🎉";
+        secreto = Math.floor(Math.random() * 10) + 1;
+    } else if (numero < secreto) {
+        resultado.textContent = "El número es más alto.";
+    } else {
+        resultado.textContent = "El número es más bajo.";
+    }
+}
+
+function respuesta(valor) {
+    let reto = document.getElementById("reto");
+
+    if (valor === 56) {
+        reto.textContent = "¡Correcto! Eres muy bueno. 🎉";
+    } else {
+        reto.textContent = "Inténtalo otra vez.";
+    }
+}
+
+function cambiarFrase() {
+    let frases = [
+        "El éxito comienza con un pequeño paso.",
+        "Nunca dejes de aprender.",
+        "Cada día es una nueva oportunidad.",
+        "Los sueños se cumplen con esfuerzo.",
+        "Confía en tu capacidad para mejorar."
+    ];
+
+    let aleatorio = Math.floor(Math.random() * frases.length);
+
+    document.getElementById("frase").textContent =
+        frases[aleatorio];
+}
+
+function cambiarColor() {
+    let colores = [
+        "linear-gradient(135deg, #10152f, #25205c)",
+        "linear-gradient(135deg, #063b35, #087e75)",
+        "linear-gradient(135deg, #431b55, #9b287b)",
+        "linear-gradient(135deg, #172d4d, #176b9c)"
+    ];
+
+    let color = Math.floor(Math.random() * colores.length);
+
+    document.body.style.background = colores[color];
+}
+
+async function cerrarSesion() {
+    const { error } = await clienteSupabase.auth.signOut();
+
+    if (error) {
+        alert("No se pudo cerrar sesión: " + error.message);
+        return;
+    }
+
+    window.location.href = "index.html";
+}
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "PEGA_AQUI_LA_URL_DEL_PROFESOR";
+const SUPABASE_KEY = "PEGA_AQUI_LA_CLAVE_PUBLICA_DEL_PROFESOR";
+
+const clienteSupabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+</script>
+
+</body>
+</html>
